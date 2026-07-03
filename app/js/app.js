@@ -141,7 +141,7 @@ async function handleOcrUpload(sectionKey) {
     const validatorMap = {
         "passport": "ta_pp_ocr_zia_validator_v2",
         "eid": "ta_eid_visa_ocr_zia_validator_v2_1",
-        "tl": "ta_tl_ocr_zia_validator"
+        "tl": "ta_tl_ocr_zia_validator_iza"
     };
 
     try {
