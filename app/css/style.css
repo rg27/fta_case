@@ -50,6 +50,7 @@ html, body {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(2px);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   z-index: 3000;
@@ -62,6 +63,22 @@ html, body {
   border-top: 4px solid #0f172a;
   border-radius: 50%;
   animation: spin 1s linear infinite;
+}
+
+.progress-bar-container {
+  width: 200px;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #0f172a;
+  transition: width 0.3s ease;
 }
 
 @keyframes spin {

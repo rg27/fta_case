@@ -1,5 +1,3 @@
-let currentRecordId;
-let currentAccountID;
 let currentModificationOrigin;
 
 let cachedFileEid = null;
@@ -125,8 +123,12 @@ async function handleFileSelected(inputEl, sectionKey) {
 async function handleOcrUpload(sectionKey) {
     const overlay = document.getElementById("loading-overlay");
     const statusText = document.getElementById("loading-status-text");
+    const progressBar = document.getElementById("loading-progress");
+    const progressText = document.getElementById("progress-percent");
     
     statusText.textContent = "Uploading Attachment...";
+    progressBar.style.width = "30%";
+    progressText.textContent = "30%";
     overlay.classList.remove("hidden");
 
     console.log("Starting OCR Upload process for:", sectionKey);
@@ -156,6 +158,8 @@ async function handleOcrUpload(sectionKey) {
         console.log("File uploaded successfully. File ID:", fileId);
         
         statusText.textContent = "Scanning File...";
+        progressBar.style.width = "70%";
+        progressText.textContent = "70%";
 
         const validatorArgs = { 
             "arguments": JSON.stringify({ "fta_id": String(currentRecordId), "file_id": String(fileId) }) 
@@ -171,6 +175,9 @@ async function handleOcrUpload(sectionKey) {
         const data = validatorResult?.details?.output ? JSON.parse(validatorResult.details.output) : null;
 
         if (data && data.status === "success") {
+            progressBar.style.width = "100%";
+            progressText.textContent = "100%";
+
             if (sectionKey === "passport") {
                 if (data.pp_number) document.getElementById("field-pp-number").value = data.pp_number;
                 if (data.pp_issuing_country) document.getElementById("field-pp-country").value = data.pp_issuing_country;
@@ -207,7 +214,9 @@ async function handleOcrUpload(sectionKey) {
         promptEl.classList.add("bg-red-50", "text-red-700", "border-red-500");
         promptEl.textContent = "Sorry, I couldn't read the file. Please upload a clearer file or type the information manually.";
     } finally {
-        overlay.classList.add("hidden");
+        setTimeout(() => {
+            overlay.classList.add("hidden");
+        }, 500);
     }
 }
 
@@ -249,8 +258,6 @@ function renderPortal(data) {
 
 async function submitForm() {
     console.log("Submitting form...");
-
-    
     
     document.querySelectorAll(".error-text").forEach(el => el.remove());
     const fieldsToValidate = [];
