@@ -1,8 +1,32 @@
 let currentModificationOrigin;
+let currentCaseType; // NEW: holds case_type from fta_get_case_get_record
 
 let cachedFileEid = null;
 let cachedFilePassport = null;
 let cachedFileTl = null;
+
+// Helper to execute the attachment API call
+async function executeAttachment(sectionKey, file) {
+    if (!file) return;
+    try {
+        await ZOHO.CRM.API.attachFile({
+            Entity: "FTA_Compliances",
+            RecordID: currentRecordId,
+            File: {
+                Name: file.name,
+                Content: await new Promise((res, rej) => {
+                    const r = new FileReader();
+                    r.onload = () => res(r.result);
+                    r.onerror = rej;
+                    r.readAsArrayBuffer(file);
+                })
+            }
+        });
+        console.log(`Attachment success for: ${sectionKey}`);
+    } catch (err) {
+        console.error(`Attachment error for: ${sectionKey}`, err);
+    }
+}
 
 function populateCountrySelects(countries, selectedNationality = "") {
     console.log("Populating country selects...");
@@ -72,6 +96,7 @@ async function fetchData() {
             const data = JSON.parse(response.details.output);
             currentAccountID = data.account_id;
             currentModificationOrigin = data.modification_origin;
+            currentCaseType = data.case_type; // NEW: capture case_type for mandatory attachment logic
             renderPortal(data);
         }
     } catch (err) { 
@@ -298,7 +323,40 @@ async function submitForm() {
         }
     });
 
+    // NEW: attachment is mandatory only when case_type is External, and only for sections
+    // where the upload field is actually visible (i.e. no existing document already on file)
+    if (currentCaseType && currentCaseType.toLowerCase() === "external") {
+        const attachmentSections = ["eid", "passport", "tl"];
+        attachmentSections.forEach(key => {
+            const sectionEl = document.getElementById(`section-${key}`);
+            const attachEl = document.getElementById(`attach-${key}`);
+            if (sectionEl && !sectionEl.classList.contains("hidden") &&
+                attachEl && !attachEl.classList.contains("hidden")) {
+                const file = key === "eid" ? cachedFileEid : key === "passport" ? cachedFilePassport : cachedFileTl;
+                if (!file) {
+                    isValid = false;
+                    const inputEl = document.getElementById(`attach-${key}-input`);
+                    const errorMsg = document.createElement("div");
+                    errorMsg.className = "error-text text-red-600 text-[10px] mt-1 font-bold";
+                    errorMsg.textContent = "Attachment is required for external cases.";
+                    inputEl.parentNode.appendChild(errorMsg);
+                }
+            }
+        });
+    }
+
     if (!isValid) return;
+
+    // NEW: show "Updating Record..." while the update call runs (reuses existing loading-overlay)
+    const savingOverlay = document.getElementById("loading-overlay");
+    const savingStatusText = document.getElementById("loading-status-text");
+    const savingProgressContainer = document.querySelector(".progress-bar-container");
+    const savingProgressPercent = document.getElementById("progress-percent");
+
+    savingStatusText.textContent = "Updating Record...";
+    if (savingProgressContainer) savingProgressContainer.style.display = "none";
+    if (savingProgressPercent) savingProgressPercent.style.display = "none";
+    savingOverlay.classList.remove("hidden");
 
     const docType = document.getElementById("field-document-type").textContent.toLowerCase();
     let dobInput = document.querySelector(".dob-field");
@@ -337,10 +395,19 @@ async function submitForm() {
         const updateResult = await ZOHO.CRM.FUNCTIONS.execute("fta_case_update", updateArgs);
         console.log("fta_case_update response:", updateResult);
         
+        await executeAttachment("eid", cachedFileEid);
+        await executeAttachment("passport", cachedFilePassport);
+        await executeAttachment("tl", cachedFileTl);
+        
         document.getElementById("success-modal").classList.remove("hidden");
     } catch (err) { 
         console.error("Submission error:", err);
         document.getElementById("error-modal").classList.remove("hidden"); 
+    } finally {
+        // NEW: hide the "Updating Record..." overlay and restore progress bar for the OCR upload flow
+        savingOverlay.classList.add("hidden");
+        if (savingProgressContainer) savingProgressContainer.style.display = "";
+        if (savingProgressPercent) savingProgressPercent.style.display = "";
     }
 }
 
