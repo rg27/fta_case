@@ -4,6 +4,7 @@ let currentCaseType; // NEW: holds case_type from fta_get_case_get_record
 let cachedFileEid = null;
 let cachedFilePassport = null;
 let cachedFileTl = null;
+let toastTimeout;
 
 // Helper to execute the attachment API call
 async function executeAttachment(sectionKey, file) {
@@ -26,6 +27,48 @@ async function executeAttachment(sectionKey, file) {
     } catch (err) {
         console.error(`Attachment error for: ${sectionKey}`, err);
     }
+}
+
+function showToast(type, title, message, duration = 6200) {
+    const toast = document.getElementById("toast");
+    const iconSuccess = document.getElementById("toast-icon-success");
+    const iconError = document.getElementById("toast-icon-error");
+    const progressBar = document.getElementById("toast-progress-bar");
+
+    document.getElementById("toast-title").textContent = title;
+    document.getElementById("toast-message").textContent = message;
+
+    toast.classList.remove("toast-success", "toast-error", "toast-show", "toast-hide", "hidden");
+
+    if (type === "success") {
+        iconSuccess.classList.remove("hidden");
+        iconError.classList.add("hidden");
+        toast.classList.add("toast-success");
+        progressBar.classList.remove("bg-red-500");
+        progressBar.classList.add("bg-emerald-500");
+    } else {
+        iconSuccess.classList.add("hidden");
+        iconError.classList.remove("hidden");
+        toast.classList.add("toast-error");
+        progressBar.classList.remove("bg-emerald-500");
+        progressBar.classList.add("bg-red-500");
+    }
+
+    // restart slide-in animation
+    void toast.offsetWidth;
+    toast.classList.add("toast-show");
+
+    // restart progress bar animation
+    progressBar.style.animation = "none";
+    void progressBar.offsetWidth;
+    progressBar.style.animation = `toastProgress ${duration}ms linear forwards`;
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("toast-show");
+        toast.classList.add("toast-hide");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+    }, duration);
 }
 
 function populateCountrySelects(countries, selectedNationality = "") {
@@ -347,7 +390,7 @@ async function submitForm() {
 
     if (!isValid) return;
 
-    // NEW: show "Updating Record..." while the update call runs (reuses existing loading-overlay)
+    // Show "Updating Record..." while the update call runs (reuses existing loading-overlay)
     const savingOverlay = document.getElementById("loading-overlay");
     const savingStatusText = document.getElementById("loading-status-text");
     const savingProgressContainer = document.querySelector(".progress-bar-container");
@@ -399,12 +442,13 @@ async function submitForm() {
         await executeAttachment("passport", cachedFilePassport);
         await executeAttachment("tl", cachedFileTl);
         
-        document.getElementById("success-modal").classList.remove("hidden");
+        showToast("success", "Success!", "The record has been updated successfully.");
+        setTimeout(() => { closeAndReload(); }, 1400);
     } catch (err) { 
         console.error("Submission error:", err);
-        document.getElementById("error-modal").classList.remove("hidden"); 
+        showToast("error", "Update Failed", "There was an error updating the record. Please try again.");
     } finally {
-        // NEW: hide the "Updating Record..." overlay and restore progress bar for the OCR upload flow
+        // Hide the "Updating Record..." overlay and restore progress bar for the OCR upload flow
         savingOverlay.classList.add("hidden");
         if (savingProgressContainer) savingProgressContainer.style.display = "";
         if (savingProgressPercent) savingProgressPercent.style.display = "";

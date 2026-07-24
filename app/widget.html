@@ -162,27 +162,22 @@
         </div>
     </div>
 
-    <!-- Success Modal without unnecessary buttons -->
-    <div id="success-modal" class="hidden fixed inset-0 bg-slate-950/50 z-[2000] flex items-center justify-center backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-2xl max-w-xs w-full text-center border border-slate-200 dark:border-slate-700">
-            <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+    <!-- Toast notification (replaces the old success/error modals) -->
+    <div id="toast" class="hidden fixed top-4 right-4 z-[4000] w-80 max-w-[calc(100vw-32px)] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div class="flex items-start gap-3 p-4">
+            <div id="toast-icon-success" class="hidden w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
             </div>
-            <h2 class="text-lg font-black text-slate-800 dark:text-white mb-2">Success!</h2>
-            <p class="text-[11px] text-slate-500 mb-6">The record has been updated successfully.</p>
-            <button onclick="closeAndReload()" class="w-full bg-slate-900 text-white font-black py-2.5 rounded-xl text-[10px] hover:bg-slate-800 transition-all">Close</button>
+            <div id="toast-icon-error" class="hidden w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </div>
+            <div class="flex-1 min-w-0 pt-0.5">
+                <p id="toast-title" class="text-[11px] font-black text-slate-800 dark:text-white uppercase tracking-wide"></p>
+                <p id="toast-message" class="text-[10px] text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
         </div>
-    </div>
-
-    <!-- Error Modal without unnecessary buttons -->
-    <div id="error-modal" class="hidden fixed inset-0 bg-slate-950/50 z-[2000] flex items-center justify-center backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-2xl max-w-xs w-full text-center border border-slate-200 dark:border-slate-700">
-            <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </div>
-            <h2 class="text-lg font-black text-slate-800 dark:text-white mb-2">Update Failed</h2>
-            <p class="text-[11px] text-slate-500 mb-6">There was an error updating the record. Please try again.</p>
-            <button onclick="closeAndReload()" class="w-full bg-slate-900 text-white font-black py-2.5 rounded-xl text-[10px] hover:bg-slate-800 transition-all">Close</button>
+        <div class="h-[3px] w-full bg-slate-100 dark:bg-slate-700">
+            <div id="toast-progress-bar" class="h-full"></div>
         </div>
     </div>
 

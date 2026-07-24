@@ -133,3 +133,34 @@ html, body {
   margin: 0;
   padding: 0;
 }
+
+/* --- Toast Notification (replaces the old success/error modals) --- */
+#toast {
+  border-left: 4px solid transparent;
+}
+
+#toast.toast-success { border-left-color: #10b981; }
+#toast.toast-error { border-left-color: #ef4444; }
+
+.toast-show {
+  animation: toastSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-hide {
+  animation: toastSlideOut 0.3s ease-in forwards;
+}
+
+@keyframes toastSlideIn {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toastSlideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(120%); opacity: 0; }
+}
+
+@keyframes toastProgress {
+  from { width: 100%; }
+  to { width: 0%; }
+}
