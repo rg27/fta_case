@@ -6,7 +6,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
     <script>
-        tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter'] } } } }
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter'] }
+                }
+            }
+        }
     </script>
     <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -33,15 +40,18 @@
                 <h3 class="text-[8px] font-black text-slate-900 dark:text-white uppercase tracking-[0.2em] mb-3 flex items-center">
                     <span class="w-1 h-2 bg-slate-500 rounded-full mr-2"></span>Client Overview
                 </h3>
+
                 <div class="grid grid-cols-3 gap-3 pb-3">
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Account Name</label>
                         <div id="field-account-name" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-600 dark:text-slate-400"></div>
                     </div>
+
                     <div id="group-client-name" class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Document Owner</label>
                         <div id="field-client-name" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-600 dark:text-slate-400"></div>
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Document Type</label>
                         <div id="field-document-type" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-600 dark:text-slate-400"></div>
@@ -53,33 +63,68 @@
                 <h3 class="text-[8px] font-black text-slate-900 dark:text-white uppercase tracking-[0.2em] mb-3 flex items-center">
                     <span class="w-1 h-2 bg-amber-500 rounded-full mr-2"></span>Emirates ID / Residence Visa
                 </h3>
+
                 <div id="attach-eid" class="hidden grid grid-cols-1 gap-3 pb-3">
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Upload Document for OCR</label>
-                        <input id="attach-eid-input" type="file" accept="image/*,.pdf" class="form-input form-file w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" onchange="handleFileSelected(this, 'eid')" />
-                        <div id="attach-eid-prompt" class="hidden mt-3 p-3 rounded-lg text-[10px] font-semibold border-l-4"></div>
+                        <input
+                            id="attach-eid-input"
+                            type="file"
+                            accept="image/*,.pdf"
+                            class="form-input form-file w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                            onchange="handleFileSelected(this, 'eid')"
+                        />
+
+                        <div
+                            id="attach-eid-prompt"
+                            class="hidden mt-3 p-3 rounded-lg text-[10px] font-semibold border-l-4"
+                        ></div>
                     </div>
                 </div>
+
                 <div class="grid grid-cols-2 gap-3 pb-3">
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Date of Birth</label>
-                        <input id="eid-dob" type="date" class="dob-field form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="eid-dob"
+                            type="date"
+                            class="dob-field form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Nationality</label>
-                        <select id="eid-nationality" class="nationality-field form-input form-select w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"></select>
+                        <select
+                            id="eid-nationality"
+                            class="nationality-field form-input form-select w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        ></select>
                     </div>
+
                     <div class="col-span-2 space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Emirates ID Number</label>
-                        <input id="field-eid-number" type="text" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200 font-mono" />
+                        <input
+                            id="field-eid-number"
+                            type="text"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200 font-mono"
+                        />
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">EID Issue Date</label>
-                        <input id="field-eid-issue" type="date" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="field-eid-issue"
+                            type="date"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">EID Expiry Date</label>
-                        <input id="field-eid-expiry" type="date" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="field-eid-expiry"
+                            type="date"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
                 </div>
             </div>
@@ -88,37 +133,76 @@
                 <h3 class="text-[8px] font-black text-slate-900 dark:text-white uppercase tracking-[0.2em] mb-3 flex items-center">
                     <span class="w-1 h-2 bg-indigo-500 rounded-full mr-2"></span>Passport Details
                 </h3>
+
                 <div id="attach-passport" class="hidden grid grid-cols-1 gap-3 pb-3">
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Upload Document for OCR</label>
-                        <input id="attach-passport-input" type="file" accept="image/*,.pdf" class="form-input form-file w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" onchange="handleFileSelected(this, 'passport')" />
-                        <div id="attach-passport-prompt" class="hidden mt-3 p-3 rounded-lg text-[10px] font-semibold border-l-4"></div>
+                        <input
+                            id="attach-passport-input"
+                            type="file"
+                            accept="image/*,.pdf"
+                            class="form-input form-file w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                            onchange="handleFileSelected(this, 'passport')"
+                        />
+
+                        <div
+                            id="attach-passport-prompt"
+                            class="hidden mt-3 p-3 rounded-lg text-[10px] font-semibold border-l-4"
+                        ></div>
                     </div>
                 </div>
+
                 <div class="grid grid-cols-2 gap-3">
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Date of Birth</label>
-                        <input id="pp-dob" type="date" class="dob-field form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="pp-dob"
+                            type="date"
+                            class="dob-field form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Nationality</label>
-                        <select id="pp-nationality" class="nationality-field form-input form-select w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"></select>
+                        <select
+                            id="pp-nationality"
+                            class="nationality-field form-input form-select w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        ></select>
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">PP Number</label>
-                        <input id="field-pp-number" type="text" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200 font-mono" />
+                        <input
+                            id="field-pp-number"
+                            type="text"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200 font-mono"
+                        />
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">PP Issuing Country</label>
-                        <select id="field-pp-country" class="form-input form-select w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"></select>
+                        <select
+                            id="field-pp-country"
+                            class="form-input form-select w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        ></select>
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">PP Issue Date</label>
-                        <input id="field-pp-issue" type="date" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="field-pp-issue"
+                            type="date"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">PP Expiry Date</label>
-                        <input id="field-pp-expiry" type="date" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="field-pp-expiry"
+                            type="date"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
                 </div>
             </div>
@@ -127,66 +211,131 @@
                 <h3 class="text-[8px] font-black text-slate-900 dark:text-white uppercase tracking-[0.2em] mb-3 flex items-center">
                     <span class="w-1 h-2 bg-emerald-500 rounded-full mr-2"></span>Trade License Information
                 </h3>
+
                 <div id="attach-tl" class="hidden grid grid-cols-1 gap-3 pb-3">
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Upload Document for OCR</label>
-                        <input id="attach-tl-input" type="file" accept="image/*,.pdf" class="form-input form-file w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" onchange="handleFileSelected(this, 'tl')" />
-                        <div id="attach-tl-prompt" class="hidden mt-3 p-3 rounded-lg text-[10px] font-semibold border-l-4"></div>
+                        <input
+                            id="attach-tl-input"
+                            type="file"
+                            accept="image/*,.pdf"
+                            class="form-input form-file w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                            onchange="handleFileSelected(this, 'tl')"
+                        />
+
+                        <div
+                            id="attach-tl-prompt"
+                            class="hidden mt-3 p-3 rounded-lg text-[10px] font-semibold border-l-4"
+                        ></div>
                     </div>
                 </div>
+
                 <div class="grid grid-cols-2 gap-3">
                     <div class="col-span-2 space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Trade License Name</label>
-                        <input id="tl-name" type="text" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="tl-name"
+                            type="text"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
+
                     <div class="col-span-2 space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Trade License Number</label>
-                        <input id="tl-license-number" type="text" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200 font-mono" />
+                        <input
+                            id="tl-license-number"
+                            type="text"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200 font-mono"
+                        />
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Trade License Start Date</label>
-                        <input id="tl-start-date" type="date" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="tl-start-date"
+                            type="date"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
+
                     <div class="space-y-0.5">
                         <label class="text-[7px] font-black text-slate-400 uppercase tracking-widest block">Trade License Expiry Date</label>
-                        <input id="tl-expiry-date" type="date" class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200" />
+                        <input
+                            id="tl-expiry-date"
+                            type="date"
+                            class="form-input w-full px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/40 text-[11px] font-semibold text-slate-800 dark:text-slate-200"
+                        />
                     </div>
                 </div>
             </div>
-
         </div>
 
         <div class="flex justify-center mt-6 mb-10 px-4 gap-3">
-            <button onclick="closeAndReload()" class="bg-amber-400 text-amber-900 font-black px-6 py-3 rounded-xl text-[10px] shadow-lg active:scale-[0.98] transition-all hover:bg-amber-300">Close & Refresh</button>
-            <button onclick="submitForm()" class="bg-slate-900 text-white font-black px-10 py-3 rounded-xl text-[10px] shadow-xl active:scale-[0.98] transition-all hover:translate-y-[-1px]">SAVE RECORD</button>
+            <button
+                type="button"
+                onclick="closeAndReload()"
+                class="bg-amber-400 text-amber-900 font-black px-6 py-3 rounded-xl text-[10px] shadow-lg active:scale-[0.98] transition-all hover:bg-amber-300"
+            >
+                Close & Refresh
+            </button>
+
+            <button
+                type="button"
+                onclick="submitForm()"
+                class="bg-slate-900 text-white font-black px-10 py-3 rounded-xl text-[10px] shadow-xl active:scale-[0.98] transition-all hover:translate-y-[-1px]"
+            >
+                SAVE RECORD
+            </button>
         </div>
     </div>
 
-    <!-- Toast notification (replaces the old success/error modals) -->
-    <div id="toast" class="hidden fixed top-4 right-4 z-[4000] w-80 max-w-[calc(100vw-32px)] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+    <div
+        id="toast"
+        class="hidden fixed top-4 right-4 z-[4000] w-80 max-w-[calc(100vw-32px)] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden"
+    >
         <div class="flex items-start gap-3 p-4">
-            <div id="toast-icon-success" class="hidden w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center flex-shrink-0">
-                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            <div
+                id="toast-icon-success"
+                class="hidden w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center flex-shrink-0"
+            >
+                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
             </div>
-            <div id="toast-icon-error" class="hidden w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0">
-                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
+
+            <div
+                id="toast-icon-error"
+                class="hidden w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center flex-shrink-0"
+            >
+                <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
             </div>
+
             <div class="flex-1 min-w-0 pt-0.5">
                 <p id="toast-title" class="text-[11px] font-black text-slate-800 dark:text-white uppercase tracking-wide"></p>
                 <p id="toast-message" class="text-[10px] text-slate-500 dark:text-slate-400 mt-1"></p>
             </div>
         </div>
+
         <div class="h-[3px] w-full bg-slate-100 dark:bg-slate-700">
             <div id="toast-progress-bar" class="h-full"></div>
         </div>
     </div>
 
-    <div id="loading-overlay" class="hidden fixed inset-0 z-[3000] bg-white/70 backdrop-blur-[2px] flex flex-col items-center justify-center">
+    <div
+        id="loading-overlay"
+        class="hidden fixed inset-0 z-[3000] bg-white/70 backdrop-blur-[2px] flex flex-col items-center justify-center"
+    >
         <div class="spinner mb-4"></div>
-        <p id="loading-status-text" class="text-[10px] font-black text-slate-800 uppercase tracking-[0.2em]">Uploading Attachment...</p>
+        <p id="loading-status-text" class="text-[10px] font-black text-slate-800 uppercase tracking-[0.2em]">
+            Uploading Attachment...
+        </p>
+
         <div class="progress-bar-container">
             <div id="loading-progress" class="progress-bar-fill"></div>
         </div>
+
         <div id="progress-percent" class="text-[8px] mt-2 font-mono text-slate-500">0%</div>
     </div>
 
